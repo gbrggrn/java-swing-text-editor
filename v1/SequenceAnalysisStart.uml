@@ -1,0 +1,10 @@
+@startuml
+	title Analysis sequence start
+	actor "user" as u
+	participant "text editor" as s
+	
+	u --> s : handleEvent(start)
+	s -> s : runUI()
+	s -> s : createNew()
+	s -> s : viewCurrent()
+@enduml

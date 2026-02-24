@@ -1,0 +1,17 @@
+@startuml
+	title Analysis sequence edit text
+	actor "user" as u
+	participant "text editor" as s
+	
+	u --> s : handleEvent(edit)
+	alt Write
+		s -> s : insertText()
+	else Cut
+		s -> s : removeText()
+	else Copy
+		s -> s : copyTextToClipboard()
+	else paste
+		s -> s : pasteFromClipboard()
+	end
+	s -> s : viewCurrent()
+@enduml

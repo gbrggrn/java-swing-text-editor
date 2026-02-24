@@ -1,0 +1,15 @@
+@startuml
+	title Analysis sequence save as
+	actor "user" as u
+	participant "text editor" as s
+	
+	u --> s : handleEvent(saveAsBtn_Click)
+	ref over u, s : choose file <<include>>
+	u --> s : [user input]
+	alt if new file
+		s -> s : createNew()
+	else if existing file
+		s -> s : saveTo()
+	end
+	s -> s : viewConfirmation()
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+	title Analysis sequence delete
+	actor "user" as u
+	participant "text editor" as s
+	
+	u --> s : [user input] action
+	ref over u,s : handle event <<include>>
+	u --> s : [user input]
+	s -> s : deleteFile()
+	s -> s : viewConfirmation()
+@enduml

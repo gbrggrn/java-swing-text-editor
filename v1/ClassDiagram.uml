@@ -1,0 +1,88 @@
+@startuml
+	title Class diagram
+	Class View {
+	    -_controller : MainController
+	    -_components : Components
+	    -_viewListener : ViewListener
+	    - textArea : JTextArea
+		+runUI() : void
+		+relayActionEvent(action : String) : void
+		+viewFileChooser() : String
+		+viewRefresh(content : String) : void
+		+getTextAreaContent() : String
+		+setTextAreaContent(content : String) : void
+		+getSelection() : String
+		+removeSelection(selection : String) : void
+		+insertSelection(selection : String) : void
+		+confirmExit() : int
+		+confirmCreate() : int
+		+exit() : void
+		+viewConfirmation(message : String) : void
+		+viewError(message : String) : void
+	}
+	
+	Class Components {
+	    -_listener : ViewListener
+	    +createComponents() : JComponents
+	}
+	
+	Class ViewListener {
+	    -_view : View
+	    +actionPerformed(String actionCommand) : void
+	}
+	
+	Class MainController {
+		-_recordManager : RecordManager
+		-_view : View
+		-selection : String
+		+handleEvent(action : String) : void
+		+deleteFile(path : String) : void
+		+open() : void
+		+saveAs() : void
+		+createNew() : void
+		+exit() : void
+		+pasteSelection(selection : String) : void
+	}
+	
+	Class App {
+	    + main(args[] : String) : void
+	}
+	
+	Class RecordManager {
+	    -currentRecord : Record
+		+getCurrentPath() : String
+		+getCurrentContent() : String
+		+createRecord() : Record
+		+delete(path : String) : Boolean
+		+open(path : String) : Boolean
+		+save() : Boolean
+		+updateRecord(path : String, content : String) : void
+		+updateContent(content : String) : void
+	}
+	
+	Class FileManager {
+	+ saveFile(record : Record) : Boolean
+	+ loadFile(path : String) : Record
+	+ deleteFile(path : String) : Boolean
+	}
+		
+	Class Record {
+	    -path : String
+	    -content : String
+		+getContent() : String
+		+getPath() : String
+		+setContent() : String
+		+setPath() : String
+	}
+	
+	' Relationships
+	App "1" -> MainController
+	View "1" -- "1" MainController
+	Components "1" -> "1" View
+	ViewListener "1" -- "1" View
+	ViewListener "1" -> "1" Components
+	MainController "1" --> "1" RecordManager
+	RecordManager "1" --> "1..*" Record
+	RecordManager "1" -> "1" FileManager
+	View -> "1" Record : reflects
+@enduml

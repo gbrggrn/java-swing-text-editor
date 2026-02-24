@@ -1,0 +1,8 @@
+@startuml
+	title Analysis sequence create new
+	actor "user" as u
+	participant "text editor" as s
+	
+	u --> s : handleEvent(newBtn_Click)
+	ref over u, s : save as
+@enduml

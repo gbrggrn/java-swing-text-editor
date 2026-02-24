@@ -1,0 +1,10 @@
+@startuml
+	title Analysis sequence open
+	actor "user" as u
+	participant "text editor" as s
+	
+	u --> s : handleEvent(openBtn_Click)
+	ref over u, s : choose file <<include>>
+	u --> s : [user input]
+	s -> s : viewCurrent()
+@enduml

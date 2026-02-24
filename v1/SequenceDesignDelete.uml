@@ -1,0 +1,19 @@
+@startuml
+	title Design sequence delete
+	actor "user" as u
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "record" as m
+	
+	ref over u,v,c : handle event <<includes>>
+	c -> v : viewFileChooser(delete : String)
+	u --> v : [user input] path : String
+	v --> c : path : String
+	c -> rm : delete(path)
+	alt if delete successful
+	    c -> v : viewConfirmation()
+	else if delete not succesful
+	    c -> v : viewError()
+	end
+@enduml

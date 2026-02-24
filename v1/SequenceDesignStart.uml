@@ -1,0 +1,16 @@
+@startuml
+	title Design sequence start
+	actor "user" as u
+	participant "app" as a
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "record" as m
+	
+	u --> a : [user input]
+	a -> c : initiateStart()
+	c -> rm : createRecord()
+	rm -> m : create()
+	m --> rm : Record new
+	c -> v : runUI()
+@enduml

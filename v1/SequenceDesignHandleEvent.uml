@@ -1,0 +1,28 @@
+@startuml
+	title Design sequence handle event
+	actor "user" as u
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "record" as m
+	
+	alt User choice: open
+		u --> v : [user choice]
+		v -> c : handleEvent(open : String)
+	else User choice: save as
+		u --> v : [user choice]
+		v -> c : handleEvent(save : String)
+	else User choice: delete
+		u --> v : [user choice]
+		v -> c : handleEvent(delete : String)
+	else User choice: new
+	    u --> c : [user choice]
+	    v --> c : handleEvent(new : String)
+	else User choice: save
+	    u --> c : [user choice]
+	    v --> c : handleEvent(save : String)
+	else User choice: exit
+	    u --> c : [user choice]
+	    v --> c : handleEvent(exit : String)
+	end
+@enduml

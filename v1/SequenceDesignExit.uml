@@ -1,0 +1,17 @@
+@startuml
+	title Design sequence exit
+	actor "user" as u
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "record" as m
+	
+	u --> v : [user input]
+	v -> c : handleEvent(exit : String)
+	c -> v : confirmExit()
+	u --> v : [user input]
+	alt if OK
+		v -> v : System.exit(0)
+	else do nothing
+	end
+@enduml

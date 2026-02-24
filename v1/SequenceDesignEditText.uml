@@ -1,0 +1,34 @@
+@startuml
+	title Design sequence edit text
+	actor "user" as u
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "record" as m
+
+    u --> v : [user input] action
+    alt if swing dependent
+        alt cut
+        	v -> v : textArea.cut()
+        else copy
+        	v -> v : textArea.copy()
+        else paste
+        	v -> v : textArea.paste()
+        end
+    else if swing independent
+        alt cut
+            v -> c : handleEvent(action : String)
+            c -> v : getSelection()
+            v --> c : selection : String
+            c -> v : removeSelection(selection)
+        else copy
+            v -> c : handleEvent(action : String)
+            c -> v : getSelection()
+            v --> c : selection : String
+        else paste
+            v -> c : handleEvent(action : String)
+            c -> c : pasteSelection(selection)
+            c -> v : insertSelection(selection)
+        end
+    end
+@enduml

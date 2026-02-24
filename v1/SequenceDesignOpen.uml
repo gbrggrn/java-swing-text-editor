@@ -1,0 +1,21 @@
+@startuml
+	title Design sequence open
+	actor "user" as u
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "fileManager" as f
+	participant "record" as m
+	
+	ref over u,v,c : handle event <<include>>
+	c -> v : viewFileChooser(open : String)
+	u --> v : [user input] path : String
+	v --> c : path : String
+	c -> rm : open(path)
+	rm -> f : loadFile(path)
+	f --> rm : loadedRecord : Record
+	c -> rm : getCurrentContent()
+	rm --> c : currentContent : String
+	c -> v : viewConfirmation()
+	c -> v : viewRefresh(currentContent)
+@enduml

@@ -1,0 +1,33 @@
+@startuml
+	title Design sequence save as
+	actor "user" as u
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "record" as m
+	
+	ref over u, c : handle event <<include>>
+	c -> rm : getCurrentPath()
+	rm --> c : currentPath : String
+	alt if currentPath == null
+	    c -> v : viewFileChooser(save : String)
+	    u --> v : [user input] path : String
+	    v --> c : path : String
+	    c -> v : getTextAreaContent()
+	    v --> c : textAreaContent : String
+	    c -> rm : updateRecord(path, textAreaContent)
+	    rm -> m : setPath(path)
+	    rm -> m : setContent(content)
+	    alt if save not successful
+	        c -> v : viewError()
+	    else if save successful
+	        c -> v : viewConfirmation()
+	    end
+	else if currentPath exists
+	    c -> v : getTextAreaContent()
+	    v --> c : textAreaContent : String
+	    c -> rm : updateContent(textAreaContent)
+	    rm -> m : setContent(textAreaContent)
+	    c -> rm : save()
+    end
+@enduml

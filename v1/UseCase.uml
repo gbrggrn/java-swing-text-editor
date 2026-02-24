@@ -1,0 +1,23 @@
+@startuml
+	left to right direction
+	title Use case diagram
+	
+	actor user
+	rectangle TextEditor {
+	(handle event)
+	user -- (open)
+	user -- (delete)
+	user -- (save as)
+	user -- (save)
+	user -- (create new)
+	user -- (start)
+	user -- (exit)
+	user -- (edit text)
+	
+	(open) .> (handle event) : <<includes>>
+	(delete) .> (handle event) : <<includes>>
+	(save as) .> (handle event) : <<includes>>
+	(exit) .> (handle event) : <<includes>>
+	(save) .> (handle event) : <<includes>>
+	(create new) .> (handle event) : <<includes>>
+@enduml

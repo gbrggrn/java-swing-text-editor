@@ -1,0 +1,11 @@
+@startuml
+	title Design sequence save
+	actor "user" as u
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "record" as m
+	
+	ref over u, c : handle event <<includes>>
+    ref over u, m : save as
+@enduml

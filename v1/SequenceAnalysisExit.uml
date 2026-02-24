@@ -1,0 +1,14 @@
+@startuml
+	title Analysis sequence exit
+	actor "user" as u
+	participant "text editor" as s
+	
+	u --> s : handleEvent(exit)
+	s -> s : viewExitQuery()
+	u --> s : [user input]
+	alt Yes to exit
+		s -> s : exit()
+	else No to exit
+		s -> s : viewCurrent()
+	end
+@enduml

@@ -1,0 +1,21 @@
+@startuml
+	title Design sequence create new
+	actor "user" as u
+	participant "view" as v
+	participant "controller" as c
+	participant "recordManager" as rm
+	participant "record" as m
+	
+	u --> v : [user input]
+	v -> c : handleEvent(new : String)
+	c -> v : confirmCreate()
+	v --> c : [user input]
+	alt create confirmed
+	    c -> rm : createRecord()
+	    rm -> m : create()
+	    m --> rm : Record new
+	    c -> rm : getCurrentContent() : String content
+	    c -> v : viewRefresh(content)
+	else return
+	end
+@enduml
